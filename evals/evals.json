@@ -1,0 +1,71 @@
+{
+  "skill": "wechat-publish-template",
+  "version": "0.2.1",
+  "cases": [
+    {
+      "name": "should-trigger-on-md-to-wechat",
+      "prompt": "把 ./draft.md 转成公众号",
+      "expected_skill_invoked": true
+    },
+    {
+      "name": "should-trigger-on-paste-and-排版",
+      "prompt": "我贴一段 markdown，帮我做成公众号排版：\n# 标题\n正文...",
+      "expected_skill_invoked": true
+    },
+    {
+      "name": "should-not-trigger-on-writing-advice",
+      "prompt": "公众号该怎么选题？",
+      "expected_skill_invoked": false
+    },
+    {
+      "name": "should-deliver-copy-page-only",
+      "prompt": "做好之后只给我一键复制页，不要正文预览",
+      "expected_skill_invoked": true
+    },
+    {
+      "name": "should-trigger-on-copy-to-wechat",
+      "prompt": "把这篇做成可以一键复制到微信公众号编辑器的页面",
+      "expected_skill_invoked": true
+    },
+    {
+      "name": "should-trigger-on-writing-style-and-wechat",
+      "prompt": "把这篇按新的文案写法去掉 AI 权威腔，再做成公众号排版",
+      "expected_skill_invoked": true
+    },
+    {
+      "name": "should-trigger-on-ai-public-account-images",
+      "prompt": "这篇 AI 类公众号文章帮我重新配图，用氛围图、信息图和梗图来排版",
+      "expected_skill_invoked": true
+    },
+    {
+      "name": "should-trigger-on-three-image-roles",
+      "prompt": "先理解文章，再用三种图配图：氛围图辅助内容，信息图强化重点，真实 meme 梗图调节节奏",
+      "expected_skill_invoked": true
+    },
+    {
+      "name": "should-trigger-on-codex-imagegen-wechat",
+      "prompt": "用 Codex 生成公众号配图并排版，最后给我一键复制页",
+      "expected_skill_invoked": true
+    },
+    {
+      "name": "should-trigger-on-jimeng-cli-images",
+      "prompt": "接入即梦 CLI 生成配图，再做成公众号复制页",
+      "expected_skill_invoked": true
+    },
+    {
+      "name": "should-not-trigger-on-reverse-conversion",
+      "prompt": "把这篇公众号文章转回 markdown",
+      "expected_skill_invoked": false
+    },
+    {
+      "name": "should-not-trigger-on-topic-only",
+      "prompt": "只问一下公众号选题怎么做，不需要排版",
+      "expected_skill_invoked": false
+    },
+    {
+      "name": "should-not-trigger-on-copywriting-only",
+      "prompt": "只帮我把这段话去掉 AI 腔，不需要公众号排版或发布页",
+      "expected_skill_invoked": false
+    }
+  ]
+}

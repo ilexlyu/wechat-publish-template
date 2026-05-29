@@ -1,0 +1,7 @@
+interface:
+  display_name: "Wechat Publish Template"
+  short_description: "公众号排版与一键复制发布模板"
+  default_prompt: "Use $wechat-publish-template to turn this Markdown draft into a WeChat-ready copy page."
+
+policy:
+  allow_implicit_invocation: true

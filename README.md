@@ -2,6 +2,8 @@
 
 Codex Skill for turning Markdown or draft articles into WeChat-ready publishing pages with inline HTML, a one-click copy helper, and Codex imagegen-based visual planning.
 
+Current version: 0.2.1
+
 The default style is Dongqing's current WeChat article system: direct author-led writing, white editorial layout, teal emphasis, short dark quote/code blocks, section divider images, and AI/tech article illustrations that explain the argument instead of decorating it.
 
 ## Install
@@ -76,6 +78,7 @@ Preferred options are WeChat media library uploads, MDNice/files.mdnice.com, Ten
 - `references/writing-style.md`: anti-AI authority writing rules.
 - `references/visual-strategy.md`: visual planning and image generation strategy.
 - `scripts/build_copy_page.mjs`: builds a one-click copy page from `output.wechat.html`.
+- `scripts/build_copy_page_embedded.mjs`: builds a one-click copy page and embeds local article images as data URLs.
 
 ## License
 

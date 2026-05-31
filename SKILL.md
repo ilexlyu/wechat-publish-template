@@ -1,8 +1,21 @@
 ---
 name: wechat-publish-template
 description: 将 Markdown/草稿文章做成冬青公众号风格的一键发布 HTML：反 AI 权威腔文案、白底正文、青绿色强调、代码式金句块、AI/科技公众号配图策略、信息图生成，以及可直接复制到微信公众号编辑器的 copy-to-wechat.html。用户说"转成公众号"、"公众号排版"、"一键复制到公众号"、"重新配图"、"AI 类公众号配图"、"套我的公众号模板"时触发。
-version: 0.2.1
 ---
+
+## DBS Methodology, User Voice
+
+Use DBS only as a content diagnosis methodology. Do not copy the original author's private voice, slogans, aggression, metaphors, or worldview into the user's content.
+
+- Borrow the method: diagnose topic value, target reader, core judgment, evidence, expression efficiency, cognitive gap, platform fit, and first action before writing or polishing.
+- Lock the topic first: selected topic, target reader, core judgment, proof material, best format, and next concrete action must be clear before titles, hooks, layout, or platform adaptation.
+- Keep the user's voice first: use the user's draft, `.agents/social-media-context-sms.md`, `.agents/product-marketing.md`, and supplied examples as the voice source. If the voice profile is incomplete, infer conservatively from the user's own words.
+- Treat DBS phrases as non-portable: do not reuse the original author's catchphrases, harsh diagnostic persona, favorite analogies, or value judgments unless the user explicitly adopts them.
+- Do not treat "去 AI 味" as camouflage. Clarify the user's real judgment, material, and wording preference, then rewrite in the user's likely spoken language.
+- Avoid default AI authority structures in diagnosis and public copy: `你以为 X，其实 Y`, `很多人觉得...实际上...`, `问题不在 X，而在 Y`, `不是 X，而是 Y`, `真正的关键不是...而是...`, `能不能...? 能。`, and any claim about what readers think, misunderstand, or need corrected.
+- If the topic is raw, vague, or weak, run a neutral DBS-style diagnosis or consult `content-growth-orchestrator/references/dbs-methodology-for-content.md`; use `dbs-content`, `dbs-hook`, and `dbs-ai-check` as method libraries, not as tone or personality sources.
+- After the topic is locked, use this skill only for its specialist job: strategy, draft, edit, title, hook, platform derivative, visual package, Feishu delivery, SEO, or publishing handoff.
+
 
 # wechat-publish-template
 
@@ -49,7 +62,7 @@ version: 0.2.1
    - JS 通过剪贴板写入 `text/html`，比浏览器全选复制更稳定，参考 MDNice 的复制方式。
    - 这是默认交付给用户的唯一链接。
 
-优先使用 `scripts/build_copy_page.mjs` 从 `output.wechat.html` 生成复制页。
+优先使用 `scripts/build_copy_page.mjs` 从 `output.wechat.html` 生成复制页。没有稳定图片 URL、正文图片仍是本地路径时，使用 `scripts/build_copy_page_embedded.mjs` 生成内嵌图片复制页。
 
 ## 视觉风格
 
@@ -127,9 +140,13 @@ version: 0.2.1
 5. 生成复制页
    - 有稳定图片 URL 时运行：
      ```bash
-     node /Users/domzhang/.codex/skills/wechat-publish-template/scripts/build_copy_page.mjs output.wechat.html copy-to-wechat.html
+     node path/to/wechat-publish-template/scripts/build_copy_page.mjs output.wechat.html copy-to-wechat.html
      ```
-   - 没有稳定图片 URL 时，生成 `copy-to-wechat-embedded.html`。做法是把正文里的本地图片转为 `data:image/png;base64,...`，并在复制按钮里读取 `wechatArticle.innerHTML` 写入剪贴板。
+   - 没有稳定图片 URL 时运行：
+     ```bash
+     node path/to/wechat-publish-template/scripts/build_copy_page_embedded.mjs output.wechat.html copy-to-wechat-embedded.html
+     ```
+   - 内嵌复制页会把正文里的本地图片转为 `data:image/...;base64,...`，再通过复制按钮把 `wechatArticle.innerHTML` 写入剪贴板。
    - 复制页可以有按钮和 JS；被复制的正文不能有 JS。
 
 6. 验证
@@ -168,3 +185,4 @@ version: 0.2.1
 - `references/writing-style.md`：反 AI 权威腔文案写法。
 - `references/visual-strategy.md`：AI/科技公众号配图策略。
 - `scripts/build_copy_page.mjs`：从正文 HTML 生成一键复制页。
+- `scripts/build_copy_page_embedded.mjs`：从含本地图片的正文 HTML 生成内嵌图片复制页。
